@@ -18,59 +18,82 @@ import java.util.TreeSet;
  */
 public final class MovieCatalog {
 
-    private final List<Movie> movies;
+  private final List<Movie> movies;
 
-    /**
+  /**
      * Keeps an immutable copy.
      *
      * @param movies the movies to show
-     */
-    public MovieCatalog(List<Movie> movies) {
-        this.movies = List.copyOf(movies);
-        checkRep();
-    }
+   */
+  public MovieCatalog(List<Movie> movies) {
+    this.movies = List.copyOf(movies);
+    checkRep();
+  }
 
-    /**
+  /**
      * Checks that no two movies have the same title ignoring case.
-     */
-    private void checkRep() {
-        Set<String> seen =
-                new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+   */
+  private void checkRep() {
+    Set<String> seen = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
 
-        for (Movie movie : movies) {
-            if (!seen.add(movie.title())) {
-                throw new IllegalArgumentException(
-                        "duplicate title: " + movie.title());
-            }
-        }
+    for (Movie movie : movies) {
+      if (!seen.add(movie.title())) {
+        throw new IllegalArgumentException(
+              "duplicate title: " + movie.title());
+      }
     }
+  }
 
-    public List<Movie> byRating(Rating rating) {
-        return movies.stream()
-                .filter(movie -> movie.rating() == rating)
-                .sorted()
-                .toList();
-    }
+  /**
+     * Returns the movies that have the given rating.
+     *
+     * @param rating the rating to look for
+     * @return the matching movies in natural order, empty if none match
+   */
+  public List<Movie> byRating(Rating rating) {
+    return movies.stream()
+      .filter(movie -> movie.rating() == rating)
+      .sorted()
+      .toList();
+  }
 
-    public List<String> titlesSorted() {
-        return movies.stream()
-                .sorted()
-                .map(Movie::title)
-                .toList();
-    }
+  /**
+     * Returns the titles of all movies, in the natural order of the movies.
+     *
+     * @return the sorted titles, empty if the catalog is empty
+   */
+  public List<String> titlesSorted() {
+    return movies.stream()
+       .sorted()
+       .map(Movie::title)
+       .toList();
+  }
 
-    public List<Movie> newestFirst(int limit) {
-        return movies.stream()
-                .sorted(Comparator.comparing(
-                        Movie::releaseDate).reversed())
-                .limit(limit)
-                .toList();
-    }
+  /**
+     * Returns the most recently released movies.
+     *
+     * @param limit the maximum number of movies to return
+     * @return at most {@code limit} movies, latest release date first
+     * @throws IllegalArgumentException if {@code limit} is negative
+   */
+  public List<Movie> newestFirst(int limit) {
+    return movies.stream()
+            .sorted(Comparator.comparing(
+                    Movie::releaseDate).reversed())
+            .limit(limit)
+            .toList();
+  }
 
-    public Optional<Movie> findByTitle(String title) {
-        return movies.stream()
-                .filter(movie ->
-                        movie.title().equalsIgnoreCase(title))
-                .findFirst();
-    }
+  /**
+     * Finds a movie by title, ignoring case.
+     *
+     * @param title the title to look for
+     * @return the movie with this title, or empty if there is none
+   */
+  public Optional<Movie> findByTitle(String title) {
+    return movies.stream()
+            .filter(movie ->
+                       movie.title().equalsIgnoreCase(title))
+            .findFirst();
+  }
 }

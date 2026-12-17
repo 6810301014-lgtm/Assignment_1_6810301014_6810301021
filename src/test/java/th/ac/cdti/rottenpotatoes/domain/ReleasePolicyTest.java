@@ -57,9 +57,9 @@ class ReleasePolicyTest {
 
   @ParameterizedTest
   @CsvSource(delimiter = '|', value = {
-          "1968-10-31 | false",
-          "1968-11-01 | true",
-          "1997-12-20 | true"
+    "1968-10-31 | false",
+    "1968-11-01 | true",
+    "1997-12-20 | true"
   })
   void requiresRatingAtTheBoundary(LocalDate releaseDate, boolean expected) {
     // เรียก ReleasePolicy.requiresRating(releaseDate)

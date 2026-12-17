@@ -57,6 +57,7 @@ public class MovieSteps {
     assertThat(shown).containsExactly(titles.split(", "));
   }
 
+  /** Sorts all movies from newest to oldest and keeps their titles in {@code shown}. */
   @When("I sort movies newest first")
   public void sortMoviesNewestFirst() {
     shown = new MovieCatalog(movies).newestFirst(movies.size()).stream()

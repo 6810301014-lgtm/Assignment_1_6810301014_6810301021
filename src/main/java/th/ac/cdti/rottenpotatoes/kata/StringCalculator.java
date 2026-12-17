@@ -7,9 +7,9 @@ import java.util.stream.Collectors;
 /** String calculator kata: sums the numbers in a string separated by commas or newlines. */
 public final class StringCalculator {
 
-    private StringCalculator() {}
+  private StringCalculator() {}
 
-    /**
+  /**
      * Sums the numbers in {@code numbers}.
      *
      * @param numbers zero or more integers separated by a comma or a newline
@@ -19,17 +19,17 @@ public final class StringCalculator {
      *     number, for example {@code "negatives not allowed: -2, -3"}
      * @throws NumberFormatException if a token is not an integer
      */
-    public static int add(String numbers) {
-        if (numbers.isEmpty()) {
-            return 0;
-        }
-        List<Integer> values = Arrays.stream(numbers.split("[,\n]")).map(Integer::parseInt).toList();
-        List<Integer> negatives = values.stream().filter(n -> n < 0).toList();
-        if (!negatives.isEmpty()) {
-            throw new IllegalArgumentException("negatives not allowed: "
-                    + negatives.stream().map(String::valueOf).collect(Collectors.joining(", ")));
-        }
-        return values.stream().mapToInt(Integer::intValue).sum();
+  public static int add(String numbers) {
+    if (numbers.isEmpty()) {
+      return 0;
     }
+    List<Integer> values = Arrays.stream(numbers.split("[,\n]")).map(Integer::parseInt).toList();
+    List<Integer> negatives = values.stream().filter(n -> n < 0).toList();
+    if (!negatives.isEmpty()) {
+      throw new IllegalArgumentException("negatives not allowed: "
+              + negatives.stream().map(String::valueOf).collect(Collectors.joining(", ")));
+    }
+    return values.stream().mapToInt(Integer::intValue).sum();
+  }
 }
 
